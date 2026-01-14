@@ -1552,13 +1552,14 @@
         async function uploadAndGenerate(file) {
             loadingSys.start("loading_processing");
 
+            // 模拟进度条
             let p = 0;
             const timer = setInterval(() => {
-                if (p < 0.5) {
+                if (p < 0.9) {
                     p += 0.01;
                     loadingSys.setProgress(p);
                 }
-            }, 50);
+            }, 100);
 
             const formData = new FormData();
             formData.append('file', file);
@@ -1579,7 +1580,7 @@
                     document.getElementById('loading-text').innerText = getTrans("loading_downloading");
                     loadFileFromUrl(plyUrl);
                 } else {
-                    throw new Error(data.message);
+                    throw new Error(data.message || "Generation failed");
                 }
 
             } catch (err) {
