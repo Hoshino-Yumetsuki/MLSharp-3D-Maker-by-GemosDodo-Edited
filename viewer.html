@@ -1762,7 +1762,7 @@
             const baseGeo = new THREE.PlaneGeometry(1, 1);
             const geo = new THREE.InstancedBufferGeometry();
 
-            geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 50);
+            geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 10000);
             geo.frustumCulled = false;
 
             geo.index = baseGeo.index;
@@ -1882,11 +1882,15 @@
                     }
                 `,
                 side: THREE.DoubleSide,
-                depthWrite: true,
-                depthTest: true
+                transparent: true,
+                depthWrite: false, // Disable depth writing for transparent particles
+                depthTest: true,
+                blending: THREE.NormalBlending
             });
 
             splatMesh = new THREE.Mesh(geo, mat);
+            splatMesh.frustumCulled = false; // Also disable frustum culling on mesh level
+            splatMesh.renderOrder = 999; // Render after opaque objects
             splatMesh.rotation.x = Math.PI;
             scene.add(splatMesh);
         }
