@@ -1,0 +1,6 @@
+python-multipart
+sharp @ git+https://github.com/apple/ml-sharp.git
+uvicorn
+fastapi
+torch
+torchvision
